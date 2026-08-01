@@ -1,0 +1,116 @@
+/* ==========================================================================
+   DevrəLab — custom styles
+   Tailwind (CDN) handles utility classes; this file only holds the
+   things Tailwind's default utilities can't express: the PCB dot-grid
+   backdrop, the LCD/7-segment readout look, and the chip diagram strokes.
+   ========================================================================== */
+
+/* Base smoothing */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --------------------------------------------------------------------
+   PCB dot-grid background — faint drilled-hole pattern.
+   Light mode: warm paper dots. Dark mode: copper-tinted dots.
+   -------------------------------------------------------------------- */
+.pcb-grid {
+  background-image: radial-gradient(circle, rgba(22, 33, 31, 0.09) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.dark .pcb-grid {
+  background-image: radial-gradient(circle, rgba(95, 191, 138, 0.10) 1px, transparent 1px);
+}
+
+/* --------------------------------------------------------------------
+   LCD / multimeter-style readout used for calculated values.
+   Amber-on-dark in dark mode (LED glow), ink-on-cream in light mode.
+   -------------------------------------------------------------------- */
+.lcd {
+  background: #fff;
+  border: 1px solid rgba(22, 33, 31, 0.12);
+  color: #16211F;
+}
+
+.dark .lcd {
+  background: #0F1B1E;
+  border: 1px solid rgba(255, 180, 84, 0.22);
+  color: #FFB454;
+  box-shadow: inset 0 0 18px rgba(255, 180, 84, 0.06);
+}
+
+/* --------------------------------------------------------------------
+   Chip / pinout diagram strokes (used inside inline SVGs)
+   -------------------------------------------------------------------- */
+.chip-body {
+  fill: rgba(22, 33, 31, 0.06);
+  stroke: rgba(22, 33, 31, 0.55);
+  stroke-width: 1.5;
+}
+
+.dark .chip-body {
+  fill: rgba(255, 180, 84, 0.06);
+  stroke: rgba(231, 238, 236, 0.55);
+}
+
+.chip-notch {
+  stroke: rgba(22, 33, 31, 0.55);
+  stroke-width: 1.5;
+  fill: none;
+}
+
+.dark .chip-notch {
+  stroke: rgba(231, 238, 236, 0.55);
+}
+
+.chip-pin-group {
+  stroke: #C97C4B;
+  stroke-width: 1.6;
+  fill: #C97C4B;
+}
+
+.dark .chip-pin-group {
+  stroke: #FFB454;
+  fill: #FFB454;
+}
+
+.chip-label {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 9px;
+  fill: currentColor;
+  opacity: 0.75;
+}
+
+/* --------------------------------------------------------------------
+   Small input polish: remove number spinner arrows for a cleaner look
+   -------------------------------------------------------------------- */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Field currently driving a calculation gets a subtle highlighted ring */
+.field-active {
+  border-color: #C97C4B !important;
+}
+
+.dark .field-active {
+  border-color: #FFB454 !important;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

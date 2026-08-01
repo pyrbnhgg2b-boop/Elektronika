@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevrəLab — Elektronika Kalkulyatorları</title>
+<meta name="description" content="Ohm Qanunu və LED Rezistor kalkulyatorları, əsas elektron komponentlərin pinout diaqramları.">
+
+<!-- Tailwind CSS (CDN) -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        fontFamily: {
+          mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          sans: ['Inter', 'ui-sans-serif', 'system-ui'],
+        },
+        colors: {
+          paper:   '#F4F1EA',
+          ink:      '#16211F',
+          pcb:      '#0B1316',
+          pcbline:  '#16232A',
+          surface:  '#131E22',
+          copper:   '#C97C4B',
+          amber:    '#FFB454',
+          trace:    '#5FBF8A',
+        },
+      },
+    },
+  }
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-paper dark:bg-pcb text-ink dark:text-[#E7EEEC] font-sans transition-colors duration-300 pcb-grid">
+
+<!-- ============ HEADER ============ -->
+<header class="sticky top-0 z-40 border-b border-ink/10 dark:border-[#5FBF8A]/15 backdrop-blur bg-paper/85 dark:bg-pcb/85">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+    <a href="#top" class="flex items-center gap-2.5 font-mono font-bold text-lg tracking-tight">
+      <span class="w-2.5 h-2.5 rounded-full bg-copper shadow-[0_0_8px_rgba(201,124,75,0.8)]"></span>
+      DevrəLab<span class="text-copper">.</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-7 font-mono text-sm text-ink/70 dark:text-[#E7EEEC]/70">
+      <a href="#ohm" class="hover:text-copper dark:hover:text-amber transition-colors">01 · Ohm Qanunu</a>
+      <a href="#led" class="hover:text-copper dark:hover:text-amber transition-colors">02 · LED Rezistor</a>
+      <a href="#komponentler" class="hover:text-copper dark:hover:text-amber transition-colors">03 · Komponentlər</a>
+    </nav>
+    <button id="theme-toggle" aria-label="Rejimi dəyiş" class="w-10 h-10 grid place-items-center rounded-full border border-ink/15 dark:border-amber/30 hover:border-copper dark:hover:border-amber transition-colors">
+      <svg id="icon-sun" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path stroke-linecap="round" d="M12 2.5v2.4M12 19.1v2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7"/></svg>
+      <svg id="icon-moon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section id="top" class="max-w-6xl mx-auto px-5 sm:px-8 pt-14 pb-16 sm:pt-20 sm:pb-24">
+  <div class="grid md:grid-cols-[1.15fr_0.85fr] gap-12 items-center">
+    <div>
+      <p class="font-mono text-xs tracking-[0.25em] uppercase text-copper dark:text-amber mb-4">Elektronika üçün cib alətləri</p>
+      <h1 class="font-mono font-extrabold text-4xl sm:text-5xl leading-[1.08] tracking-tight">
+        Sxemi qurmadan<br class="hidden sm:block"> əvvəl <span class="text-copper dark:text-amber">hesabla.</span>
+      </h1>
+      <p class="mt-5 text-base sm:text-lg text-ink/70 dark:text-[#E7EEEC]/70 max-w-md leading-relaxed">
+        Ohm Qanunu və LED rezistor dəyərlərini canlı hesabla, əsas komponentlərin pinlərini unutma. Sadə, sürətli, reklamsız.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3 font-mono text-sm">
+        <a href="#ohm" class="px-5 py-3 rounded-lg bg-ink dark:bg-amber text-paper dark:text-pcb font-semibold hover:opacity-90 transition-opacity">Kalkulyatora keç →</a>
+        <a href="#komponentler" class="px-5 py-3 rounded-lg border border-ink/20 dark:border-amber/30 hover:border-copper dark:hover:border-amber transition-colors">Komponentlərə bax</a>
+      </div>
+    </div>
+
+    <!-- Ohm's law wheel signature element -->
+    <div class="relative mx-auto w-full max-w-xs aspect-square">
+      <div class="absolute inset-0 rounded-full border border-dashed border-copper/40 dark:border-amber/30"></div>
+      <div class="absolute inset-6 rounded-full border border-ink/10 dark:border-[#E7EEEC]/10"></div>
+      <div class="absolute inset-0 grid place-items-center">
+        <div class="relative w-[78%] aspect-square">
+          <div class="absolute inset-0 rounded-full bg-surface/0"></div>
+          <span class="absolute top-[8%] left-1/2 -translate-x-1/2 lcd font-mono font-bold text-sm px-2.5 py-1 rounded">V</span>
+          <span class="absolute bottom-[8%] left-[10%] lcd font-mono font-bold text-sm px-2.5 py-1 rounded">I</span>
+          <span class="absolute bottom-[8%] right-[10%] lcd font-mono font-bold text-sm px-2.5 py-1 rounded">R</span>
+          <svg class="absolute inset-0 w-full h-full" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="0.6" opacity="0.35">
+            <line x1="50" y1="16" x2="20" y2="82"/>
+            <line x1="50" y1="16" x2="80" y2="82"/>
+            <line x1="22" y1="84" x2="78" y2="84"/>
+          </svg>
+          <span class="absolute inset-0 grid place-items-center pt-6 font-mono text-xs text-ink/50 dark:text-[#E7EEEC]/50">V = I × R</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OHM'S LAW CALCULATOR ============ -->
+<section id="ohm" class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-20 border-t border-ink/10 dark:border-amber/10">
+  <div class="flex items-baseline gap-3 mb-2">
+    <span class="font-mono text-copper dark:text-amber text-sm">01</span>
+    <h2 class="font-mono font-bold text-2xl sm:text-3xl">Ohm Qanunu Kalkulyatoru</h2>
+  </div>
+  <p class="text-ink/65 dark:text-[#E7EEEC]/65 mb-8 max-w-xl">İstənilən iki dəyəri daxil et — qalan ikisi avtomatik hesablanacaq. Sahəni təmizləmək üçün "Sıfırla" düyməsini istifadə et.</p>
+
+  <div class="grid lg:grid-cols-[1.3fr_1fr] gap-8">
+    <div class="rounded-2xl border border-ink/10 dark:border-amber/15 bg-white/60 dark:bg-surface p-6 sm:p-8">
+      <div class="grid sm:grid-cols-2 gap-5">
+
+        <label class="block">
+          <span class="font-mono text-xs uppercase tracking-wide text-ink/60 dark:text-[#E7EEEC]/60">Gərginlik (V) — Volt</span>
+          <input id="ohm-v" type="number" inputmode="decimal" step="any" placeholder="məs. 5"
+            class="mt-2 w-full rounded-lg border border-ink/15 dark:border-amber/20 bg-transparent px-4 py-3 font-mono text-lg focus:outline-none focus:ring-2 focus:ring-copper dark:focus:ring-amber">
+        </label>
+
+        <label class="block">
+          <span class="font-mono text-xs uppercase tracking-wide text-ink/60 dark:text-[#E7EEEC]/60">Cərəyan (I) — Amper</span>
+          <input id="ohm-i" type="number" inputmode="decimal" step="any" placeholder="məs. 0.02"
+            class="mt-2 w-full rounded-lg border border-ink/15 dark:border-amber/20 bg-transparent px-4 py-3 font-mono text-lg focus:outline-none focus:ring-2 focus:ring-copper dark:focus:ring-amber">
+        </label>
+
+        <label class="block">
+          <span class="font-mono text-xs uppercase tracking-wide text-ink/60 dark:text-[#E7EEEC]/60">Müqavimət (R) — Om</span>
+          <input id="ohm-r" type="number" inputmode="decimal" step="any" placeholder="məs. 220"
+            class="mt-2 w-full rounded-lg border border-ink/15 dark:border-amber/20 bg-transparent px-4 py-3 font-mono text-lg focus:outline-none focus:ring-2 focus:ring-copper dark:focus:ring-amber">
+        </label>
+
+        <label class="block">
+          <span class="font-mono text-xs uppercase tracking-wide text-ink/60 dark:text-[#E7EEEC]/60">Güc (P) — Vat</span>
+          <input id="ohm-p" type="number" inputmode="decimal" step="any" placeholder="məs. 0.1"
+            class="mt-2 w-full rounded-lg border border-ink/15 dark:border-amber/20 bg-transparent px-4 py-3 font-mono text-lg focus:outline-none focus:ring-2 focus:ring-copper dark:focus:ring-amber">
+        </label>
+      </div>
+
+      <div class="mt-6 flex items-center justify-between">
+        <p id="ohm-status" class="font-mono text-xs text-ink/50 dark:text-[#E7EEEC]/50">İki dəyər daxil et...</p>
+        <button id="ohm-reset" class="font-mono text-xs px-4 py-2 rounded-lg border border-ink/15 dark:border-amber/20 hover:border-copper dark:hover:border-amber transition-colors">Sıfırla</button>
+      </div>
+    </div>
+
+    <!-- Live readouts -->
+    <div class="grid grid-cols-2 gap-4 content-start">
+      <div class="lcd rounded-xl p-4">
+        <p class="font-mono text-[11px] uppercase opacity-70">Gərginlik</p>
+        <p id="out-v" class="font-mono font-bold text-2xl mt-1">— V</p>
+      </div>
+      <div class="lcd rounded-xl p-4">
+        <p class="font-mono text-[11px] uppercase opacity-70">Cərəyan</p>
+        <p id="out-i" class="font-mono font-bold text-2xl mt-1">— A</p>
+      </div>
+      <div class="lcd rounded-xl p-4">
+        <p class="font-mono text-[11px] uppercase opacity-70">Müqavimət</p>
+        <p id="out-r" class="font-mono font-bold text-2xl mt-1">— Ω</p>
+      </div>
+      <div class="lcd rounded-xl p-4">
+        <p class="font-mono text-[11px] uppercase opacity-70">Güc</p>
+        <p id="out-p" class="font-mono font-bold text-2xl mt-1">— W</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LED RESISTOR CALCULATOR ============ -->
+<section id="led" class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-20 border-t border-ink/10 dark:border-amber/10">
+  <div class="flex items-baseline gap-3 mb-2">
+    <span class="font-mono text-copper dark:text-amber text-sm">02</span>
+    <h2 class="font-mono font-bold text-2xl sm:text-3xl">LED Rezistor Kalkulyatoru</h2>
+  </div>
+  <p class="text-ink/65 dark:text-[#E7EEEC]/65 mb-8 max-w-xl">Mənbə gərginliyi, LED-in işləmə gərginliyi və cərəyanına əsasən lazımi məhdudlaşdırıcı rezistoru hesabla.</p>
+
+  <div class="grid lg:grid-cols-[1.3fr_1fr] gap-8">
+    <div class="rounded-2xl border border-ink/10 dark:border-amber/15 bg-white/60 dark:bg-surface p-6 sm:p-8">
+      <div class="grid sm:grid-cols-2 gap-5">
+
+        <label class="block">
+          <span class="font-mono text-xs uppercase tracking-wide text-ink/60 dark:text-[#E7EEEC]/60">Mənbə gərginliyi (Vs) — Volt</span>
+          <input id="led-vs" type="number" inputmode="decimal" step="any" placeholder="məs. 9"
+            class="mt-2 w-full rounded-lg border border-ink/15 dark:border-amber/20 bg-transparent px-4 py-3 font-mono text-lg focus:outline-none focus:ring-2 focus:ring-copper dark:focus:ring-amber">
+        </label>
+
+        <label class="block">
+          <span class="font-mono text-xs uppercase tracking-wide text-ink/60 dark:text-[#E7EEEC]/60">LED gərginliyi (Vf) — Volt</span>
+          <input id="led-vf" type="number" inputmode="decimal" step="any" placeholder="məs. 2 (qırmızı)"
+            class="mt-2 w-full rounded-lg border border-ink/15 dark:border-amber/20 bg-transparent px-4 py-3 font-mono text-lg focus:outline-none focus:ring-2 focus:ring-copper dark:focus:ring-amber">
+        </label>
+
+        <label class="block sm:col-span-2">
+          <span class="font-mono text-xs uppercase tracking-wide text-ink/60 dark:text-[#E7EEEC]/60">LED cərəyanı (If) — Milliamper (mA)</span>
+          <input id="led-if" type="number" inputmode="decimal" step="any" placeholder="məs. 20"
+            class="mt-2 w-full rounded-lg border border-ink/15 dark:border-amber/20 bg-transparent px-4 py-3 font-mono text-lg focus:outline-none focus:ring-2 focus:ring-copper dark:focus:ring-amber">
+        </label>
+      </div>
+
+      <div class="mt-6 flex items-center justify-between">
+        <p id="led-status" class="font-mono text-xs text-ink/50 dark:text-[#E7EEEC]/50">Bütün sahələri doldur.</p>
+        <button id="led-reset" class="font-mono text-xs px-4 py-2 rounded-lg border border-ink/15 dark:border-amber/20 hover:border-copper dark:hover:border-amber transition-colors">Sıfırla</button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-4 content-start">
+      <div class="lcd rounded-xl p-4 col-span-2">
+        <p class="font-mono text-[11px] uppercase opacity-70">Lazımi rezistor</p>
+        <p id="led-out-r" class="font-mono font-bold text-3xl mt-1">— Ω</p>
+        <p id="led-out-std" class="font-mono text-xs mt-1 opacity-70">ən yaxın standart: —</p>
+      </div>
+      <div class="lcd rounded-xl p-4">
+        <p class="font-mono text-[11px] uppercase opacity-70">Rezistorda güc</p>
+        <p id="led-out-p" class="font-mono font-bold text-xl mt-1">— W</p>
+      </div>
+      <div class="lcd rounded-xl p-4">
+        <p class="font-mono text-[11px] uppercase opacity-70">Tövsiyə (vat)</p>
+        <p id="led-out-rating" class="font-mono font-bold text-xl mt-1">—</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPONENTS SECTION ============ -->
+<section id="komponentler" class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-24 border-t border-ink/10 dark:border-amber/10">
+  <div class="flex items-baseline gap-3 mb-2">
+    <span class="font-mono text-copper dark:text-amber text-sm">03</span>
+    <h2 class="font-mono font-bold text-2xl sm:text-3xl">Əsas Komponentlər</h2>
+  </div>
+  <p class="text-ink/65 dark:text-[#E7EEEC]/65 mb-10 max-w-xl">Ən çox istifadə olunan iki komponentin pin sxemi və qısa izahı.</p>
+
+  <div class="grid md:grid-cols-2 gap-6">
+
+    <!-- 555 Timer card -->
+    <article class="rounded-2xl border border-ink/10 dark:border-amber/15 bg-white/60 dark:bg-surface p-6 sm:p-8">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="font-mono font-bold text-xl">NE555 Timer</h3>
+        <span class="font-mono text-[11px] px-2.5 py-1 rounded-full border border-copper/40 text-copper dark:text-amber dark:border-amber/40">8-pin DIP</span>
+      </div>
+
+      <svg viewBox="0 0 220 140" class="w-full h-auto mb-6">
+        <rect x="70" y="20" width="80" height="100" rx="6" class="chip-body" />
+        <path d="M96 20 A14 14 0 0 1 124 20" class="chip-notch" />
+        <!-- left pins 1-4 -->
+        <g class="chip-pin-group">
+          <line x1="70" y1="35" x2="30" y2="35"/><circle cx="30" cy="35" r="3"/>
+          <line x1="70" y1="58" x2="30" y2="58"/><circle cx="30" cy="58" r="3"/>
+          <line x1="70" y1="81" x2="30" y2="81"/><circle cx="30" cy="81" r="3"/>
+          <line x1="70" y1="104" x2="30" y2="104"/><circle cx="30" cy="104" r="3"/>
+        </g>
+        <!-- right pins 8-5 -->
+        <g class="chip-pin-group">
+          <line x1="150" y1="35" x2="190" y2="35"/><circle cx="190" cy="35" r="3"/>
+          <line x1="150" y1="58" x2="190" y2="58"/><circle cx="190" cy="58" r="3"/>
+          <line x1="150" y1="81" x2="190" y2="81"/><circle cx="190" cy="81" r="3"/>
+          <line x1="150" y1="104" x2="190" y2="104"/><circle cx="190" cy="104" r="3"/>
+        </g>
+        <text x="8" y="39" class="chip-label">1 GND</text>
+        <text x="8" y="62" class="chip-label">2 TRIG</text>
+        <text x="8" y="85" class="chip-label">3 OUT</text>
+        <text x="8" y="108" class="chip-label">4 RESET</text>
+        <text x="150" y="39" class="chip-label" text-anchor="end">VCC 8</text>
+        <text x="150" y="62" class="chip-label" text-anchor="end">DISCH 7</text>
+        <text x="150" y="85" class="chip-label" text-anchor="end">THRES 6</text>
+        <text x="150" y="108" class="chip-label" text-anchor="end">CTRL 5</text>
+      </svg>
+
+      <p class="text-sm text-ink/70 dark:text-[#E7EEEC]/70 leading-relaxed">
+        Astable, monostable və bistable rejimlərdə işləyə bilən universal vaxt (timer) mikrosxemi. Ən çox impuls generatoru, LED yanıb-sönmə dövrəsi və PWM tətbiqlərində istifadə olunur. İşçi gərginlik: 4.5–16V.
+      </p>
+    </article>
+
+    <!-- LM7805 card -->
+    <article class="rounded-2xl border border-ink/10 dark:border-amber/15 bg-white/60 dark:bg-surface p-6 sm:p-8">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="font-mono font-bold text-xl">LM7805</h3>
+        <span class="font-mono text-[11px] px-2.5 py-1 rounded-full border border-copper/40 text-copper dark:text-amber dark:border-amber/40">TO-220, 3-pin</span>
+      </div>
+
+      <svg viewBox="0 0 220 140" class="w-full h-auto mb-6">
+        <rect x="75" y="15" width="70" height="55" rx="4" class="chip-body" />
+        <circle cx="110" cy="30" r="5" fill="none" class="chip-notch" />
+        <line x1="90" y1="70" x2="90" y2="120" class="chip-pin-group"/><circle cx="90" cy="120" r="3" class="chip-pin-group"/>
+        <line x1="110" y1="70" x2="110" y2="120" class="chip-pin-group"/><circle cx="110" cy="120" r="3" class="chip-pin-group"/>
+        <line x1="130" y1="70" x2="130" y2="120" class="chip-pin-group"/><circle cx="130" cy="120" r="3" class="chip-pin-group"/>
+        <text x="90" y="134" class="chip-label" text-anchor="middle">IN</text>
+        <text x="110" y="134" class="chip-label" text-anchor="middle">GND</text>
+        <text x="130" y="134" class="chip-label" text-anchor="middle">OUT</text>
+      </svg>
+
+      <p class="text-sm text-ink/70 dark:text-[#E7EEEC]/70 leading-relaxed">
+        Xətti stabilizator — girişdəki 7–25V-luq gərginliyi sabit 5V çıxışa çevirir. Mikrokontroller və rəqəmsal sxemlərin qidalanmasında geniş istifadə olunur. Qızma zamanı radiator tələb edə bilər.
+      </p>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="border-t border-ink/10 dark:border-amber/10">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-xs text-ink/50 dark:text-[#E7EEEC]/50">
+    <p>DevrəLab — hobbiçilər üçün sadə elektronika alətləri.</p>
+    <p>V = I × R</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
